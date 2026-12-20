@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Deltinova</title>
+<meta name="description" content="Deltinova. The financial athlete’s way of life.">
+<link rel="icon" href="data:,">
+<!-- ═══ STYLE BLOCK ═══════════════════════════════════════════════ -->
+<style>
+:root {
+  --paper:         #FFFFFF;
+  --rule:          #DDE3E5;
+  --ink:           #343A40;
+  --ink-soft:      #5B646B;
+  --accent:        #0B5A63;
+  --accent-bright: #17919E;
+  --mark:          #FFC800;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body:    "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --t-lead:  21px;
+  --t-body:  17px;
+
+  --pad-x:   64px;
+  --hang:    86px;   /* mark width + gap: the wordmark's left edge */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Top band: yellow leading segment resolving into teal, at the same
+   proportions as the 1280 px canvas (192 / 512 / 832 px). */
+.band {
+  flex: none;
+  height: 7px;
+  background: linear-gradient(to right,
+    var(--mark) 0, var(--mark) 15%,
+    var(--accent-bright) 40%,
+    var(--accent) 65%, var(--accent) 100%);
+}
+
+/* The page is one small group, centred in the viewport and lifted a
+   little above true centre (more padding below than above). */
+.page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px var(--pad-x) 14vh;
+}
+
+.group { display: block; }
+
+/* Mark */
+.mk__bg    { fill: var(--mark); }
+.mk__frame { fill: none; stroke: var(--mark); stroke-width: 5; }
+.mk__i1,
+.mk__i2,
+.mk__i3    { fill: var(--paper); }
+
+/* Logotype */
+.logo { display: flex; align-items: center; gap: 18px; }
+.logo__mark { width: 68px; height: 68px; flex: none; display: block; }
+.logo__word {
+  font-family: var(--font-display);
+  font-size: 50px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  line-height: 1;
+}
+.logo__word span { color: var(--ink); }
+
+/* Etymology line, rule and sentence all hang off the wordmark's left edge */
+.etym {
+  margin-top: 18px;
+  margin-left: var(--hang);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-lead);
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.h1rule { width: 56px; height: 3px; background: var(--accent); margin: 36px 0 0 var(--hang); }
+
+.lede { margin: 22px 0 0 var(--hang); font-size: var(--t-body); line-height: 1.6; }
+
+@media (max-width: 520px) {
+  :root { --pad-x: 24px; --hang: 0px; }
+  .logo { gap: 14px; }
+  .logo__mark { width: 52px; height: 52px; }
+  .logo__word { font-size: 40px; }
+  .etym { margin-top: 16px; font-size: 19px; }
+  .h1rule { margin-top: 30px; }
+}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<!-- ═══ CONTENT REGION ════════════════════════════════════════════ -->
+<main class="page">
+  <div class="group">
+    <header>
+      <div class="logo">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-label="Deltinova mark">
+          <rect class="mk__bg"    x="3.5" y="3.5" width="93" height="93"/>
+          <rect class="mk__frame" x="3.5" y="3.5" width="93" height="93"/>
+          <path class="mk__i1" d="M28.5 64 L71.5 64 L78 76 L22 76 Z"/>
+          <path class="mk__i2" d="M37.1 48 L62.9 48 L69.4 60 L30.6 60 Z"/>
+          <path class="mk__i3" d="M50 24 L60.8 44 L39.2 44 Z"/>
+        </svg>
+        <h1 class="logo__word">Delt<span>i</span>nova</h1>
+      </div>
+      <p class="etym">delt(a) + (a)i + nova(tion)</p>
+    </header>
+    <div class="h1rule" aria-hidden="true"></div>
+    <p class="lede">Deltinova. The financial athlete’s way of life.</p>
+  </div>
+</main>
+</body>
+</html>
